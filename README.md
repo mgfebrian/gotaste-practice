@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Filterable List with URL-Synced Global State in Next.js
+
+This project demonstrates a practical example of implementing a filterable list in Next.js, where the global state (such as search queries, sorting, and category filters) is synchronized with the URL query parameters. This approach enables shareable and persistent filter states, allowing users to bookmark or share URLs that reflect the current filter configuration.
+
+## Features
+
+- **Global State Management:** Uses [Zustand](https://zustand-demo.pmnd.rs/) for managing filter state (search, sort, liked items, etc.).
+- **URL Query Synchronization:** Filter state is reflected in the URL, making it persistent across reloads and shareable.
+- **Dynamic Filtering:** List and map update automatically based on filter changes.
+- **Category Routing:** Supports category-based filtering via dynamic routes (e.g., `/restaurant`, `/event`, `/hotel`).
+- **Shareable URLs:** Users can copy and share URLs to preserve and share their current filter state.
+
+## How It Works
+
+1. **State Initialization:** On page load, the app reads query parameters from the URL and initializes the global state accordingly.
+2. **State Updates:** When the user interacts with filters (search, sort, category), the global state updates and the URL query parameters are modified using Next.js router methods.
+3. **Persistence:** Reloading or sharing the URL restores the filter state, ensuring a consistent user experience.
+
+## Implementation Highlights
+
+- **Global State:** See [`useRestaurantStore`](stores/restaurantStore.tsx) for state management.
+- **Filterable List:** See [`DataList`](app/organisms/DataList.tsx) for the filterable list UI.
+- **URL Sync:** Use Next.js hooks (`useRouter`, `useSearchParams`) to read and update query parameters in response to state changes.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) and try filtering, sorting, and navigating categories. Observe how the URL updates and persists your filter state.
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+- [Next.js Routing](https://nextjs.org/docs/app/building-your-application/routing)
+- [Zustand State Management](https://zustand-demo.pmnd.rs/)
+- [URL Query Parameters in Next.js](https://nextjs.org/docs/app/api-reference/functions/use-search-params)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
