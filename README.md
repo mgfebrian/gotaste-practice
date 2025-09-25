@@ -1,6 +1,6 @@
 # Filterable List with URL-Synced Global State in Next.js
 
-This project demonstrates a practical example of implementing a filterable list in Next.js, where the global state (such as search queries, sorting, and category filters) is synchronized with the URL query parameters. This approach enables shareable and persistent filter states, allowing users to bookmark or share URLs that reflect the current filter configuration.
+This project demonstrates a practical example of implementing a filterable list in Next.js, where the global state (such as search queries, sorting, and category filters) is synchronized with the URL query parameters. This approach enables shareable and persistent filter states, allowing users to bookmark or share URLs that reflect the current filter configuration. And Slicing Layout from design reference https://dribbble.com/shots/26538569-Restaurant-Finder-Web-App by Kalyna [Design](https://dribbble.com/kalynadesign)
 
 ## Features
 
