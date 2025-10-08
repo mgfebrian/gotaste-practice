@@ -1,22 +1,27 @@
 "use client";
 
-import { Heart, Bell, User } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useRestaurantStore } from "@/stores/restaurantStore";
 import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Navbar() {
+    const t = useTranslations('Navbar');
     const { likedRestaurant, likeCount } = useRestaurantStore();
     const [showLiked, setShowLiked] = useState(false);
     const params = useParams();
 
     const menus = [
-        { name: 'Explore', url: '/' },
-        { name: 'Restaurant', url: '/restaurant' },
-        { name: 'Event', url: '/event' },
-        { name: 'Hotel', url: '/hotel' },
+        { name: 'explore', url: '/' },
+        { name: 'restaurants', url: '/restaurant' },
+        { name: 'events', url: '/event' },
+        { name: 'hotels', url: '/hotel' },
     ];
+
+    console.log(params.category);
 
     return (
         <div className="relative">
@@ -35,14 +40,15 @@ export default function Navbar() {
                                     }
                                 `}
                             >
-                                <Link href={menu.url}>{menu.name}</Link>
+                                <Link href={menu.url}>{t(menu.name)}</Link>
                             </li>
                         ))
                     }
                 </ul>
                 <ul className="flex p-6 gap-8">
+                    <LanguageSwitcher />
                     <li
-                        className="flex gap-1 active:text-lime-600"
+                        className="flex gap-1 active:text-lime-600 gap-3 align-middle"
                         onClick={() => setShowLiked(!showLiked)}
                     >
                         <Heart color={showLiked ? 'green' : 'black'} fill={showLiked ? 'green' : 'none'} />{likeCount}
@@ -50,7 +56,7 @@ export default function Navbar() {
                             <div className="absolute -translate-x-1/2 top-full mt-2 bg-white shadow-lg rounded-lg w-64 z-1100">
                                 <ul>
                                     {likedRestaurant.length === 0 ? (
-                                        <li className="p-4 text-gray-400">No Liked Restaurants</li>
+                                        <li className="p-4 text-gray-400">{t('noFavorites')}</li>
                                     ) : (
                                         likedRestaurant.map((restaurant) => (
                                             <li key={restaurant.id} className="p-4 border-b last:border-b-0">
@@ -62,8 +68,6 @@ export default function Navbar() {
                             </div>
                         )}
                     </li>
-                    <li className="hover:text-lime-600 active:text-lime-600"><Bell /></li>
-                    <li className="hover:text-lime-600 active:text-lime-600"><User /></li>
                 </ul>
             </div>
         </div>

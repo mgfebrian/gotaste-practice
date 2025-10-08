@@ -5,6 +5,7 @@ import { ArrowDown, ArrowDownUp, ArrowUp, Heart, Info, MoveUpRight, Search } fro
 import restaurantData from "../lib/data.json";
 import Image from "next/image";
 import { useRestaurantStore } from "@/stores/restaurantStore";
+import { useTranslations } from "next-intl";
 
 type CategoryType = 'all' | 'restaurant' | 'event' | 'hotel';
 
@@ -22,6 +23,7 @@ export default function DataList({ category = 'all' }: DataListProps) {
         setSortandRestaurants,
         toggleLike
     } = useRestaurantStore();
+    const t = useTranslations('DataList');
 
     const handleSort = (status: 'default' | 'ascending' | 'descending') => {
         let sortedRestaurants = [...allRestaurants];
@@ -54,7 +56,7 @@ export default function DataList({ category = 'all' }: DataListProps) {
                 <input
                     className="flex-1 p-1"
                     type="search"
-                    placeholder={`Search ${category === 'all' ? '' : category }`}
+                    placeholder={`${t('searchPlaceholder', {category: category === 'all' ? 'semua' : category})}`}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -62,10 +64,10 @@ export default function DataList({ category = 'all' }: DataListProps) {
             </form>
             <div className="flex justify-between m-6">
                 <div>
-                    <p><b>{filteredRestaurant.length}</b> restaurant found</p>
+                    <p>{t('resultsFound', {count: filteredRestaurant.length})}</p>
                 </div>
                 <div className="flex gap-3">
-                    Sort by
+                    {t('sortBy')}
                     {
                         sortStatus === 'ascending'
                             ? <ArrowUp onClick={() => handleSort('descending')} />
@@ -94,7 +96,7 @@ export default function DataList({ category = 'all' }: DataListProps) {
                                 </div>
                                 <div className="flex m-4">
                                     <div className="flex-1">
-                                        <h2 className="text-xs"><span className="text-2xl font-medium">${restaurant.price}</span>  average bill</h2>
+                                        <h2 className="text-xs"><span className="text-2xl font-medium">${restaurant.price}</span>  {t('averageBill')}</h2>
                                         <p className="font-normal">{restaurant.name}</p>
                                         <p className="text-sm font-light">{restaurant.address}</p>
                                     </div>

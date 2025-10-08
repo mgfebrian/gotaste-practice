@@ -1,0 +1,16 @@
+{
+  "Navbar": {
+    "explore": "Semua",
+    "restaurants": "Restoran",
+    "events": "Acara",
+    "hotels": "Hotel",
+    "favorites": "Favorit",
+    "noFavorites": "Tidak Ada Favorit"
+  },
+  "DataList": {
+    "searchPlaceholder": "Cari {category, select, restaurant {restoran} event {acara} hotel {hotel} other {semua}}",
+    "resultsFound": "{count, plural, =0 {tidak ada hasil} other {# hasil}} ditemukan",
+    "sortBy": "Urutkan",
+    "averageBill": "Harga Rata-rata"
+  }
+}

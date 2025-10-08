@@ -1,6 +1,6 @@
-import DataList from "./organisms/DataList";
-import Navbar from "./organisms/Navbar";
-import MapWrapper from "./organisms/MapWrapper";
+import DataList from "../organisms/DataList";
+import Navbar from "../organisms/Navbar";
+import MapWrapper from "../organisms/MapWrapper";
 
 export default function Home() {
   return (

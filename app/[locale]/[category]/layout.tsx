@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "../../globals.css";
 
 export const metadata: Metadata = {
   title: "Go Taste",
@@ -12,12 +12,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className='antialiased bg-gray-200 p-4'
-      >
-        {children}
-      </body>
-    </html>
+    <div>
+      {children}
+    </div>
   );
 }

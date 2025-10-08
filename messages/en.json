@@ -1,0 +1,16 @@
+{
+  "Navbar": {
+    "explore": "Explore",
+    "restaurants": "Restaurants",
+    "events": "Events",
+    "hotels": "Hotels",
+    "favorites": "Favorites",
+    "noFavorites": "No Favorites"
+  },
+  "DataList": {
+    "searchPlaceholder": "Search {category, select, restaurant {restaurant} event {events} hotel {hotel} other {all}}",
+    "resultsFound": "{count, plural, =0 {no result} one {# result} other {# results}} found",
+    "sortBy": "Sort by",
+    "averageBill": "Average Bill"
+  }
+}
